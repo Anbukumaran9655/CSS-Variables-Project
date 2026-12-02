@@ -1,0 +1,208 @@
+
+/* ==================================
+   1. ROOT AND CSS VARIABLES
+================================== */
+
+:root {
+
+    /* Colour Variables */
+    --BG-COLOR: #E6E6E6;
+    --ALT-BG-COLOR: #333333;
+    --TEXT-COLOR: #222222;
+    --RADIAL-COLOR: #FFFFFF;
+    --LIGHT-COLOR: #FFFFFF;
+    --DARK-COLOR: #000000;
+
+    /* Font Variables */
+    --FF: Arial, sans-serif;
+    --FS: 1rem;
+    --FS-XL: 2.5rem;
+
+    /* General Style Variables */
+    --PADDING: 1rem;
+    --BORDERS: 2px solid var(--DARK-COLOR);
+    --BOX-SHADOW: 0 6px 5px -5px var(--DARK-COLOR);
+
+    /* Square Variables */
+    --SQUARE-BG-COLOR: papayawhip;
+    --SQUARE-SIZE: max(150px, 20vw);
+}
+
+
+/* ==================================
+   2. GENERAL STYLES
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background-color: var(--BG-COLOR);
+
+    background-image:
+        radial-gradient(
+            circle,
+            var(--RADIAL-COLOR),
+            var(--BG-COLOR)
+        );
+
+    color: var(--TEXT-COLOR);
+
+    font-family: var(--FF);
+    font-size: var(--FS);
+}
+
+
+/* ==================================
+   3. HEADER, NAVIGATION AND FOOTER
+================================== */
+
+header,
+nav,
+footer {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: var(--PADDING);
+    box-shadow: var(--BOX-SHADOW);
+}
+
+header,
+footer {
+    background-color: var(--ALT-BG-COLOR);
+    color: var(--LIGHT-COLOR);
+}
+
+header h1 {
+    font-size: var(--FS-XL);
+}
+
+
+/* ==================================
+   4. CSS NESTING
+================================== */
+
+nav {
+    background-color: var(--LIGHT-COLOR);
+
+    a {
+        color: var(--DARK-COLOR);
+        text-decoration: none;
+        padding: 10px;
+
+        &:hover {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 3px solid blue;
+            outline-offset: 3px;
+        }
+    }
+}
+
+
+/* ==================================
+   5. MAIN ELEMENT AND FLEXBOX
+================================== */
+
+main {
+    display: flex;
+
+    justify-content: space-evenly;
+    align-items: center;
+
+    flex-flow: row wrap;
+
+    gap: min(4vw, 15px);
+
+    padding: 10px 0;
+}
+
+
+/* ==================================
+   6. SQUARE ELEMENTS
+================================== */
+
+.square {
+    background-color: var(--SQUARE-BG-COLOR);
+
+    width: var(--SQUARE-SIZE);
+    height: var(--SQUARE-SIZE);
+
+    border: var(--BORDERS);
+    border-radius: 15px;
+
+    display: grid;
+    place-content: center;
+
+    font-size: var(--FS-XL);
+
+    box-shadow: var(--BOX-SHADOW);
+}
+
+
+/* ==================================
+   7. OVERRIDING CSS VARIABLES
+================================== */
+
+.square--highlight {
+    --SQUARE-BG-COLOR: cornflowerblue;
+}
+
+
+/* ==================================
+   8. ABOUT SECTION
+================================== */
+
+section {
+    padding: 30px;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 15px;
+}
+
+
+/* ==================================
+   9. DARK MODE
+================================== */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+
+        --BG-COLOR: #000000;
+        --ALT-BG-COLOR: #222222;
+        --TEXT-COLOR: #FFFFFF;
+
+        --RADIAL-COLOR: #444444;
+        --LIGHT-COLOR: #EEEEEE;
+        --DARK-COLOR: #FFFFFF;
+
+        --SQUARE-BG-COLOR: #9370DB;
+    }
+
+    nav {
+        background-color: #333333;
+
+        a {
+            color: white;
+
+            &:hover {
+                color: yellow;
+            }
+
+            &:focus-visible {
+                outline-color: yellow;
+            }
+        }
+    }
+}
